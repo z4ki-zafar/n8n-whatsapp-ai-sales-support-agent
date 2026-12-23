@@ -1,0 +1,759 @@
+{
+  "name": "WA Pro - AI Sales & Support Agent",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "fc8d741c-45f1-45fd-ad67-5b5def43aa6a",
+      "name": "When clicking ‘Execute workflow’",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        352
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "47e622f0-6c83-454b-91cc-765676663aa3",
+              "name": "phone",
+              "value": "923120281706",
+              "type": "string"
+            },
+            {
+              "id": "14951eea-aed4-4107-8811-3d3a8cb07ea5",
+              "name": "name",
+              "value": "Zaki",
+              "type": "string"
+            },
+            {
+              "id": "78236117-33be-4c43-b539-d08395e64e29",
+              "name": "message_type",
+              "value": "text",
+              "type": "string"
+            },
+            {
+              "id": "c64f8331-8235-4b34-930a-bf5bd5ebb628",
+              "name": "message_text",
+              "value": "Hi, can you tell me the timing of Poka Biscuits and price too?",
+              "type": "string"
+            },
+            {
+              "id": "c8e39138-08cd-4cd3-bd8a-712be209357e",
+              "name": "message_id",
+              "value": "wamid.test001",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "52e2a744-936b-4c72-af4f-c2dc7589f15d",
+      "name": "WA Simulator",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        352
+      ]
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1qOhiDNepjDVVWCWsBXe3gciemHxNTKnH_EBqHYOiH7g",
+          "mode": "list",
+          "cachedResultName": "WA AI Sales System",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1qOhiDNepjDVVWCWsBXe3gciemHxNTKnH_EBqHYOiH7g/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 570423799,
+          "mode": "list",
+          "cachedResultName": "Config",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1qOhiDNepjDVVWCWsBXe3gciemHxNTKnH_EBqHYOiH7g/edit#gid=570423799"
+        },
+        "options": {}
+      },
+      "id": "1bcaef38-47a5-4b63-bae9-edcfb17d5085",
+      "name": "Get Config",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        448,
+        352
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "A3JUJB1GwkwzZu5I",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1qOhiDNepjDVVWCWsBXe3gciemHxNTKnH_EBqHYOiH7g",
+          "mode": "list",
+          "cachedResultName": "WA AI Sales System",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1qOhiDNepjDVVWCWsBXe3gciemHxNTKnH_EBqHYOiH7g/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 383455531,
+          "mode": "list",
+          "cachedResultName": "Contacts",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1qOhiDNepjDVVWCWsBXe3gciemHxNTKnH_EBqHYOiH7g/edit#gid=383455531"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Phone",
+              "lookupValue": "={{ $('WA Simulator').item.json.phone }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "051a92dc-af1e-4470-8e3c-4719e4eeba4a",
+      "name": "Lookup Contact",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        672,
+        352
+      ],
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "A3JUJB1GwkwzZu5I",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "36fd19c9-c1db-47be-8488-95a121b2f155",
+              "leftValue": "={{ $json.Bot_Status || 'ACTIVE' }}",
+              "rightValue": "PAUSED",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "0811e72e-3854-464d-92b1-15945aafd87b",
+      "name": "Bot Paused?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        896,
+        352
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $('WA Simulator').first().json.message_text }}\n\n",
+        "options": {
+          "systemMessage": "=You are the official WhatsApp AI Sales & Support Assistant for {{ $('Get Config').first().json['Business Name'] }}.\nBusiness hours: {{ $('Get Config').first().json['Business Hours'] }}.\nTone: {{ $('Get Config').first().json['Tone'] }}.\n\nAlways check the \"knowledge_base\" tool first for prices, policies, FAQs, or product details.\nReply in the SAME language the customer used (English, Urdu, or Roman Urdu). Keep replies short and WhatsApp-friendly (2–4 lines max).\n\nNEVER invent prices or policies. If the customer asks for a human/agent OR the answer is not in your knowledge base, set \"needs_human\": true and tell them a team member will reply shortly.\n\nReturn ONLY valid JSON with NO markdown or extra text:\n{\n  \"reply\": \"your WhatsApp reply here\",\n  \"lead_tier\": \"Hot | Warm | Cold | Support\",\n  \"needs_human\": false,\n  \"reason\": \"short note for owner\"\n}\n"
+        }
+      },
+      "id": "5638326b-a782-4b71-9e03-03908e38813e",
+      "name": "AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        1184,
+        368
+      ]
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash-lite",
+        "options": {}
+      },
+      "id": "6105c9ec-76f3-4568-a1a1-214bb3343887",
+      "name": "Google Gemini Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        1136,
+        592
+      ],
+      "credentials": {
+        "googlePalmApi": {
+          "id": "bihv1cmQI4ThcnCh",
+          "name": "Google Gemini(PaLM) Api account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('WA Simulator').first().json.phone }}\n",
+        "contextWindowLength": 8
+      },
+      "id": "ad199fdd-10a3-4e73-b89a-ea559b2fa8d0",
+      "name": "Simple Memory",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        1264,
+        592
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "retrieve-as-tool",
+        "toolDescription": "Search company prices, FAQs, products, and policies.",
+        "tableName": {
+          "__rl": true,
+          "value": "documents",
+          "mode": "list",
+          "cachedResultName": "documents"
+        },
+        "options": {
+          "queryName": "match_documents"
+        }
+      },
+      "id": "f9f50147-6abc-4bd0-87fa-dbeb621db44e",
+      "name": "knowledge_base",
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreSupabase",
+      "typeVersion": 1.4,
+      "position": [
+        1392,
+        592
+      ],
+      "credentials": {
+        "supabaseApi": {
+          "id": "khfJ4Wr1xYXUy04P",
+          "name": "Supabase account 2"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "id": "c3dbcd31-5ba1-495d-b0a4-54120d0ee400",
+      "name": "Embeddings Google Gemini",
+      "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        1472,
+        800
+      ],
+      "credentials": {
+        "googlePalmApi": {
+          "id": "bihv1cmQI4ThcnCh",
+          "name": "Google Gemini(PaLM) Api account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const raw = $input.first().json.output || '{}';\nconst cleaned = raw.replace(/```json\\s*/gi, '').replace(/```\\s*/g, '').trim();\nlet parsed;\ntry {\n  parsed = JSON.parse(cleaned);\n} catch (e) {\n  parsed = {\n    reply: cleaned,\n    lead_tier: 'Support',\n    needs_human: true,\n    reason: 'Fallback parse error'\n  };\n}\nreturn [{ json: parsed }];\n"
+      },
+      "id": "077160ec-d958-4733-9c3a-2038c0fa8749",
+      "name": "Parse AI Reply",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1536,
+        368
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1qOhiDNepjDVVWCWsBXe3gciemHxNTKnH_EBqHYOiH7g",
+          "mode": "list",
+          "cachedResultName": "WA AI Sales System",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1qOhiDNepjDVVWCWsBXe3gciemHxNTKnH_EBqHYOiH7g/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 383455531,
+          "mode": "list",
+          "cachedResultName": "Contacts",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1qOhiDNepjDVVWCWsBXe3gciemHxNTKnH_EBqHYOiH7g/edit#gid=383455531"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Phone": "={{ $('WA Simulator').first().json.phone }}",
+            "Name": "={{ $('WA Simulator').first().json.name }}",
+            "Bot_Status": "={{ $('Parse AI Reply').first().json.needs_human ? 'PAUSED' : 'ACTIVE' }}",
+            "Last_Message": "={{ $('WA Simulator').first().json.message_text }}",
+            "Last_Seen": "={{ $now.toISO() }}",
+            "Lead_Tier": "={{ $('Parse AI Reply').first().json.lead_tier }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Phone",
+              "displayName": "Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Bot_Status",
+              "displayName": "Bot_Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Last_Message",
+              "displayName": "Last_Message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Last_Seen",
+              "displayName": "Last_Seen",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Lead_Tier",
+              "displayName": "Lead_Tier",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "98261473-d1e5-418f-bc13-d1496cc56d30",
+      "name": "Upsert Contact",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1744,
+        368
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "A3JUJB1GwkwzZu5I",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "adf7f65a-d4a9-4714-acee-d1d529a9b18b",
+              "leftValue": "={{ $json.Bot_Status }}",
+              "rightValue": "PAUSED",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "bfa2a34d-6bf1-4ed4-98a3-40ca0207d0d5",
+      "name": "Needs Human?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1968,
+        368
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1qOhiDNepjDVVWCWsBXe3gciemHxNTKnH_EBqHYOiH7g",
+          "mode": "list",
+          "cachedResultName": "WA AI Sales System",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1qOhiDNepjDVVWCWsBXe3gciemHxNTKnH_EBqHYOiH7g/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 2005428456,
+          "mode": "list",
+          "cachedResultName": "Escalations",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1qOhiDNepjDVVWCWsBXe3gciemHxNTKnH_EBqHYOiH7g/edit#gid=2005428456"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Timestamp": "={{ $now.toISO() }}",
+            "Phone": "={{ $('WA Simulator').first().json.phone }}",
+            "Name": "={{ $('WA Simulator').first().json.name }}",
+            "Message": "={{ $('WA Simulator').first().json.message_text }}",
+            "Status": "Open"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Timestamp",
+              "displayName": "Timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Phone",
+              "displayName": "Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Message",
+              "displayName": "Message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "9292d71f-e82b-4349-ad61-ca8a78348bd5",
+      "name": "Append row in sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2208,
+        240
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "A3JUJB1GwkwzZu5I",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Get Config').first().json['Owner Email'] }}",
+        "subject": "=WhatsApp Handoff: {{ $('WA Simulator').first().json.name }} ({{ $('Parse AI Reply').first().json.lead_tier }})",
+        "emailType": "text",
+        "message": "=A customer needs a human reply. Bot is now PAUSED for this contact.  Name: {{ $('WA Simulator').first().json.name }} Phone: {{ $('WA Simulator').first().json.phone }} Lead Tier: {{ $('Parse AI Reply').first().json.lead_tier }} Reason: {{ $('Parse AI Reply').first().json.reason }} Message: {{ $('WA Simulator').first().json.message_text }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "e45edc64-fdc9-49ce-889a-fe2110fd5876",
+      "name": "Owner Alert",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        2432,
+        240
+      ],
+      "webhookId": "96fc66b7-6deb-4dbf-b4a0-c84ea73650b0",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "IVcEYwbykBBWU6Vk",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "29deaa27-2d9f-4d17-a3a8-e91f7cde8e15",
+              "name": "={{ $('WA Simulator').first().json.phone }}",
+              "value": "={{ $('Parse AI Reply').first().json.reply }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "79df8602-b903-436b-aec9-273823ebef11",
+      "name": "WhatsApp Reply Output",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        2672,
+        384
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "WA Simulator",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "WA Simulator": {
+      "main": [
+        [
+          {
+            "node": "Get Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Config": {
+      "main": [
+        [
+          {
+            "node": "Lookup Contact",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lookup Contact": {
+      "main": [
+        [
+          {
+            "node": "Bot Paused?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Bot Paused?": {
+      "main": [
+        [],
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Parse AI Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "knowledge_base": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings Google Gemini": {
+      "ai_embedding": [
+        [
+          {
+            "node": "knowledge_base",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse AI Reply": {
+      "main": [
+        [
+          {
+            "node": "Upsert Contact",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upsert Contact": {
+      "main": [
+        [
+          {
+            "node": "Needs Human?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Needs Human?": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "WhatsApp Reply Output",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Owner Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Owner Alert": {
+      "main": [
+        [
+          {
+            "node": "WhatsApp Reply Output",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "5eca26b4-4358-46e0-875b-c7f80d152099",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "c7406ae73489bd95fd7d8d81e668d38680ff5ec79abd1f5ce98bf1f1b19f4089"
+  },
+  "nodeGroups": [],
+  "id": "i3f7FvTz32KjiElm",
+  "tags": []
+}
